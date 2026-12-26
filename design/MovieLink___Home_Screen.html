@@ -1,0 +1,255 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MovieLink — Home Screen</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="9eb7106b1e43b775===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#D2BBFF',
+        'on-primary': '#3F008E',
+        'primary-container': '#7C3AED',
+        'on-primary-container': '#EDE0FF',
+        'secondary': '#D2BBFF',
+        'on-secondary': '#3B1E6F',
+        'secondary-container': '#523787',
+        'on-secondary-container': '#C3A6FF',
+        'tertiary': '#FFB784',
+        'on-tertiary': '#4F2500',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+        'success': '#4ADE80',
+        'on-success': '#052E16',
+        'success-container': '#14532D',
+        'on-success-container': '#BBF7D0',
+        'background': '#100D16',
+        'on-background': '#E8DFEE',
+        'surface': '#15121B',
+        'surface-dim': '#15121B',
+        'surface-bright': '#3C3742',
+        'surface-container-lowest': '#100D16',
+        'surface-container-low': '#1D1A24',
+        'surface-container': '#221E28',
+        'surface-container-high': '#2C2833',
+        'surface-container-highest': '#37333E',
+        'on-surface': '#E8DFEE',
+        'surface-variant': '#4A4455',
+        'on-surface-variant': '#CCC3D8',
+        'outline': '#958DA1',
+        'outline-variant': '#4A4455',
+        'inverse-surface': '#E8DFEE',
+        'inverse-on-surface': '#332F39',
+        'inverse-primary': '#732EE4',
+        'shadow': '#000000',
+        'scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '20px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@400;500;600&amp;family=Red+Hat+Text:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
+
+  <div class="min-h-screen w-full max-w-md mx-auto flex flex-col px-page-margin pt-gutter-lg pb-gutter-md bg-gradient-to-b from-surface via-background to-surface-container-lowest">
+
+    <!-- Top Brand Header & Server Status -->
+    <header class="flex items-center justify-between gap-gutter-sm pb-gutter-md">
+      <div class="flex items-center gap-gutter-sm">
+        <div class="w-10 h-10 rounded-md bg-gradient-to-br from-primary-container to-secondary-container border border-primary/25 flex items-center justify-center shadow-lg shadow-shadow/40 shrink-0">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="text-on-primary-container">
+            <path d="M5 5.5C5 4.67157 5.67157 4 6.5 4H17.5C18.3284 4 19 4.67157 19 5.5V18.5C19 19.3284 18.3284 20 17.5 20H6.5C5.67157 20 5 19.3284 5 18.5V5.5Z" stroke="currentColor" stroke-width="1.75"></path>
+            <path d="M10 9.25L15.25 12L10 14.75V9.25Z" fill="currentColor"></path>
+          </svg>
+        </div>
+        <div class="flex flex-col">
+          <h1 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface tracking-tight">MovieLink</h1>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Stream Your Movies Anywhere</p>
+        </div>
+      </div>
+
+      <!-- COMPONENT: badge-status-offline -->
+      <span data-component-id="badge-status-offline" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface-container-high/80 border border-outline-variant/30 text-on-surface-variant shrink-0">
+        <span class="w-2 h-2 rounded-full bg-outline" aria-hidden="true"></span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Server Offline</span>
+      </span>
+    </header>
+
+    <!-- Main Movie Selection & Preview Card -->
+    <main class="flex-1 flex flex-col gap-gutter-md py-gutter-sm">
+      <!-- COMPONENT: card-elevated -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full rounded-xl bg-surface-container/75 backdrop-blur-md border border-outline-variant/30 p-gutter-md shadow-xl shadow-shadow/40 flex flex-col gap-gutter-md">
+        <header class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">movie</span>
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Selected Movie</h2>
+          </div>
+          <span id="movie-format-pill" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary bg-primary-container/20 border border-primary/25 px-2.5 py-0.5 rounded-full">MP4</span>
+        </header>
+
+        <!-- Movie Thumbnail Preview -->
+        <div class="relative w-full aspect-video rounded-md overflow-hidden border border-outline-variant/25 bg-surface-container-lowest">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBD1oGbqDF0hSMjsS3KCfIIIlb_6sYv5zKlzFp8zTzfabCc47da3zKqw9ji06QU1Vxj-qb5vgGK727A-Jj35yI1hgrv6pdYrJMFVE8wtYPgjXE8CCqT6PpVHvQVHQHOARId-F8iTwR9LeExJX61delEgd4G6gc_SqHP9b7-0Ny4FwHpC5P_QplmtHGu-S3SmekqlePLxPqutPBzJ8t7CQ3sB2XKmS0r-r9q0G3pZ41Z253Zpg" alt="Selected movie frame preview" class="w-full h-full object-cover" data-stitch-original-src="1fdc185fcd978981===../../images/movie_still.jpg">
+          <div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest/90 via-transparent to-transparent"></div>
+          <div class="absolute bottom-2.5 left-2.5 right-2.5 flex items-center justify-between gap-gutter-sm">
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm bg-surface-container-lowest/85 backdrop-blur-md border border-outline-variant/30 text-on-surface">
+              <span class="material-symbols-outlined text-body-md text-primary" aria-hidden="true">schedule</span>
+              <span id="movie-duration" data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums">02:46:10</span>
+            </span>
+            <span id="movie-resolution" data-design-text-token="mono-sm" class="font-mono text-mono-sm px-2.5 py-1 rounded-sm bg-surface-container-lowest/85 backdrop-blur-md border border-outline-variant/30 text-on-surface-variant">1080p</span>
+          </div>
+        </div>
+
+        <!-- Structured File Information Hierarchy -->
+        <div class="flex flex-col gap-gutter-sm">
+          <p id="movie-filename" data-design-text-token="title-md" class="font-headline text-title-md text-on-surface break-all leading-snug">Dune_Part_Two_2024_1080p.mp4</p>
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <div class="rounded-sm bg-surface-container-lowest/75 border border-outline-variant/25 px-3 py-2 flex items-center gap-2">
+              <span class="material-symbols-outlined text-body-md text-outline" aria-hidden="true">hard_drive</span>
+              <span id="movie-size" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">2.84 GB</span>
+            </div>
+            <div class="rounded-sm bg-surface-container-lowest/75 border border-outline-variant/25 px-3 py-2 flex items-center gap-2">
+              <span class="material-symbols-outlined text-body-md text-outline" aria-hidden="true">video_file</span>
+              <span id="movie-codec" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant truncate">MP4 • H.264</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Select Movie Button -->
+        <!-- COMPONENT: button-secondary -->
+        <button id="select-movie-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-md bg-surface-container-high/85 backdrop-blur-md text-on-surface border border-outline-variant/35 transition-colors duration-state-change ease-state-change hover:bg-surface-bright/70 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span class="material-symbols-outlined text-title-lg text-primary" aria-hidden="true">folder_open</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Select Movie</span>
+        </button>
+      </article>
+    </main>
+
+    <!-- Fixed Bottom Primary CTA & Minimal Info -->
+    <footer class="sticky bottom-0 z-10 pt-gutter-md pb-gutter-sm bg-gradient-to-t from-surface-container-lowest via-surface-container-lowest/95 to-transparent flex flex-col gap-gutter-sm">
+      <!-- COMPONENT: button-with-icon -->
+      <button id="start-server-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="w-full inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-lg bg-gradient-to-b from-primary-container to-secondary-container text-on-primary-container border border-primary/20 shadow-lg shadow-shadow/40 transition-transform duration-state-change ease-state-change hover:brightness-110 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">podcasts</span>
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">Start Server</span>
+      </button>
+
+      <div class="flex items-center justify-center gap-2 text-center px-gutter-sm">
+        <span class="material-symbols-outlined text-body-md text-outline" aria-hidden="true">public</span>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-pretty">Share your movie with anyone, anywhere.</p>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const movies = [
+        {
+          filename: 'Dune_Part_Two_2024_1080p.mp4',
+          size: '2.84 GB',
+          format: 'MP4',
+          codec: 'MP4 • H.264 Video',
+          duration: '02:46:10',
+          resolution: '1080p'
+        },
+        {
+          filename: 'Interstellar_2014_4K_HDR.mkv',
+          size: '6.42 GB',
+          format: 'MKV',
+          codec: 'MKV • HEVC 10-bit',
+          duration: '02:49:04',
+          resolution: '4K HDR'
+        },
+        {
+          filename: 'Blade_Runner_2049_1080p.mp4',
+          size: '3.18 GB',
+          format: 'MP4',
+          codec: 'MP4 • H.264 Video',
+          duration: '02:43:32',
+          resolution: '1080p'
+        }
+      ];
+      let index = 0;
+      const selectBtn = document.getElementById('select-movie-btn');
+      if (selectBtn) {
+        selectBtn.addEventListener('click', function () {
+          index = (index + 1) % movies.length;
+          const m = movies[index];
+          document.getElementById('movie-filename').textContent = m.filename;
+          document.getElementById('movie-size').textContent = m.size;
+          document.getElementById('movie-format-pill').textContent = m.format;
+          document.getElementById('movie-codec').textContent = m.codec;
+          document.getElementById('movie-duration').textContent = m.duration;
+          document.getElementById('movie-resolution').textContent = m.resolution;
+        });
+      }
+    })();
+  </script>
+
+
+
+</body></html>

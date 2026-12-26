@@ -1,0 +1,6 @@
+{
+  "name": "MovieLink",
+  "description": "Stream local movies to any browser with instant secure streaming links.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

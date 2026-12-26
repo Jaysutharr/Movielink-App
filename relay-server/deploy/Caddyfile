@@ -1,0 +1,12 @@
+{$PUBLIC_DOMAIN:relay.yourdomain.com} {
+	encode zstd gzip
+
+	# Proxy both HTTPS browser streaming and WSS host WebSocket connections to the relay container.
+	# Caddy automatically handles TLS certificates (Let's Encrypt) and WebSocket Upgrade headers.
+	reverse_proxy movielink-relay:8080 {
+		# Disable response buffering for low-latency HTTP 206 byte-range video streaming
+		flush_interval -1
+		header_up X-Forwarded-Proto {scheme}
+		header_up X-Forwarded-Host {host}
+	}
+}

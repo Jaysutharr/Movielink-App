@@ -1,0 +1,275 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MovieLink — Browser Streaming Player</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="9eb7106b1e43b775===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#D2BBFF',
+        'on-primary': '#3F008E',
+        'primary-container': '#7C3AED',
+        'on-primary-container': '#EDE0FF',
+        'secondary': '#D2BBFF',
+        'on-secondary': '#3B1E6F',
+        'secondary-container': '#523787',
+        'on-secondary-container': '#C3A6FF',
+        'tertiary': '#FFB784',
+        'on-tertiary': '#4F2500',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+        'success': '#4ADE80',
+        'on-success': '#052E16',
+        'success-container': '#14532D',
+        'on-success-container': '#BBF7D0',
+        'background': '#100D16',
+        'on-background': '#E8DFEE',
+        'surface': '#15121B',
+        'surface-dim': '#15121B',
+        'surface-bright': '#3C3742',
+        'surface-container-lowest': '#100D16',
+        'surface-container-low': '#1D1A24',
+        'surface-container': '#221E28',
+        'surface-container-high': '#2C2833',
+        'surface-container-highest': '#37333E',
+        'on-surface': '#E8DFEE',
+        'surface-variant': '#4A4455',
+        'on-surface-variant': '#CCC3D8',
+        'outline': '#958DA1',
+        'outline-variant': '#4A4455',
+        'inverse-surface': '#E8DFEE',
+        'inverse-on-surface': '#332F39',
+        'inverse-primary': '#732EE4',
+        'shadow': '#000000',
+        'scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '20px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@400;500;600&amp;family=Red+Hat+Text:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
+
+  <div class="min-h-screen w-full flex flex-col justify-between bg-gradient-to-b from-surface via-background to-surface-container-lowest">
+
+    <!-- Subtle Mobile Browser Address Bar -->
+    <div class="w-full bg-surface-container-lowest/95 border-b border-outline-variant/25 px-gutter-md py-gutter-sm">
+      <div class="max-w-5xl mx-auto flex items-center justify-between gap-gutter-sm">
+        <div class="flex-1 flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface-container/80 border border-outline-variant/25 min-w-0">
+          <span class="material-symbols-outlined text-body-md text-success shrink-0" aria-hidden="true">lock</span>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant truncate">movielink.app/s/8f4k92</span>
+        </div>
+        <span class="material-symbols-outlined text-title-md text-outline shrink-0" aria-hidden="true">more_vert</span>
+      </div>
+    </div>
+
+    <!-- Responsive Web Page Shell (Portrait & Landscape) -->
+    <div class="flex-1 w-full max-w-5xl mx-auto flex flex-col justify-between px-page-margin md:px-gutter-xl py-gutter-md md:py-gutter-lg gap-gutter-md">
+
+      <!-- Web Page Header with MovieLink Logo -->
+      <header class="flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <div class="w-9 h-9 rounded-md bg-gradient-to-br from-primary-container to-secondary-container border border-primary/25 flex items-center justify-center shadow-md shadow-shadow/40 shrink-0">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="text-on-primary-container">
+              <path d="M5 5.5C5 4.67157 5.67157 4 6.5 4H17.5C18.3284 4 19 4.67157 19 5.5V18.5C19 19.3284 18.3284 20 17.5 20H6.5C5.67157 20 5 19.3284 5 18.5V5.5Z" stroke="currentColor" stroke-width="1.75"></path>
+              <path d="M10 9.25L15.25 12L10 14.75V9.25Z" fill="currentColor"></path>
+            </svg>
+          </div>
+          <span data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface tracking-tight">MovieLink</span>
+        </div>
+
+        <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-success-container/45 border border-success/30 text-on-success-container shrink-0">
+          <span class="w-2 h-2 rounded-full bg-success animate-pulse" aria-hidden="true"></span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Live Stream</span>
+        </span>
+      </header>
+
+      <!-- Main 16:9 Streaming Player & Movie Title -->
+      <main class="flex-1 flex flex-col justify-center gap-gutter-md">
+
+        <!-- 16:9 Video Player Stage -->
+        <section aria-label="Video player" class="w-full rounded-xl overflow-hidden bg-surface-container-lowest border border-outline-variant/30 shadow-2xl shadow-shadow/60 flex flex-col">
+          <div class="relative w-full aspect-video bg-surface-container-lowest">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBD1oGbqDF0hSMjsS3KCfIIIlb_6sYv5zKlzFp8zTzfabCc47da3zKqw9ji06QU1Vxj-qb5vgGK727A-Jj35yI1hgrv6pdYrJMFVE8wtYPgjXE8CCqT6PpVHvQVHQHOARId-F8iTwR9LeExJX61delEgd4G6gc_SqHP9b7-0Ny4FwHpC5P_QplmtHGu-S3SmekqlePLxPqutPBzJ8t7CQ3sB2XKmS0r-r9q0G3pZ41Z253Zpg" alt="Streaming movie playback frame" class="w-full h-full object-cover" data-stitch-original-src="1fdc185fcd978981===../../images/movie_still.jpg">
+            <!-- Scrim for legibility -->
+            <div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest/90 via-transparent to-surface-container-lowest/20"></div>
+
+            <!-- Center Play/Pause Overlay Button -->
+            <button id="center-play-btn" type="button" aria-label="Play or pause movie" class="absolute inset-0 m-auto w-16 h-16 md:w-20 md:h-20 rounded-full bg-surface-container/75 backdrop-blur-md border border-primary/40 text-on-surface flex items-center justify-center shadow-xl shadow-shadow/60 transition-transform duration-state-change ease-state-change hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <span id="center-play-icon" class="material-symbols-outlined text-headline-lg text-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">pause</span>
+            </button>
+          </div>
+
+          <!-- Accessible Player Controls Bar -->
+          <div class="bg-surface-container/90 backdrop-blur-md border-t border-outline-variant/25 px-gutter-md md:px-gutter-lg py-gutter-sm md:py-gutter-md flex flex-col gap-gutter-xs">
+
+            <!-- Seek / Progress Bar with Dedicated Time Indicators -->
+            <div class="flex flex-col gap-1">
+              <div id="seek-track" role="slider" aria-label="Seek progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="45" tabindex="0" class="relative w-full py-2 cursor-pointer group">
+                <div class="w-full h-2 rounded-full bg-surface-container-highest overflow-visible relative">
+                  <div id="seek-fill" class="h-full w-5/12 rounded-full bg-gradient-to-r from-primary-container to-primary relative">
+                    <span class="absolute -right-2 top-1/2 -translate-y-1/2 w-4 h-4 rounded-full bg-on-surface border-2 border-primary-container shadow-md shadow-shadow/60"></span>
+                  </div>
+                </div>
+              </div>
+              <div class="flex items-center justify-between tabular-nums">
+                <span id="current-time" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface">01:14:22</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">02:46:10</span>
+              </div>
+            </div>
+
+            <!-- Controls Row: Play/Pause, Volume Slider, Fullscreen -->
+            <div class="flex items-center justify-between gap-gutter-sm pt-1">
+              <div class="flex items-center gap-gutter-sm">
+                <!-- COMPONENT: button-icon -->
+                <button id="bar-play-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Play or pause" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-gradient-to-b from-primary-container to-secondary-container text-on-primary-container border border-primary/25 transition-transform duration-state-change ease-state-change hover:brightness-110 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                  <span id="bar-play-icon" class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">pause</span>
+                </button>
+
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant hidden sm:inline">Streaming at 1080p</span>
+              </div>
+
+              <div class="flex items-center gap-gutter-sm">
+                <div class="flex items-center gap-2">
+                  <button id="volume-btn" type="button" aria-label="Toggle mute" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface-container-high/80 text-on-surface border border-outline-variant/30 transition-colors duration-state-change ease-state-change hover:bg-surface-bright focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                    <span id="volume-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">volume_up</span>
+                  </button>
+                  <div aria-hidden="true" class="hidden sm:flex items-center w-20 h-1.5 rounded-full bg-surface-container-highest">
+                    <div class="w-4/5 h-full rounded-full bg-primary"></div>
+                  </div>
+                </div>
+
+                <button id="fullscreen-btn" type="button" aria-label="Toggle fullscreen" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface-container-high/80 text-on-surface border border-outline-variant/30 transition-colors duration-state-change ease-state-change hover:bg-surface-bright focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">fullscreen</span>
+                </button>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- Movie Filename / Title & Streaming Status Card -->
+        <!-- COMPONENT: card-elevated -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full rounded-xl bg-surface-container/75 backdrop-blur-md border border-outline-variant/30 p-gutter-md flex flex-col md:flex-row md:items-center md:justify-between gap-gutter-xs">
+          <div class="flex flex-col gap-1 min-w-0">
+            <h1 data-design-text-token="title-md" class="font-headline text-title-md text-on-surface break-all">Dune_Part_Two_2024_1080p.mp4</h1>
+            <div class="flex items-center gap-gutter-sm text-on-surface-variant">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm">Direct Browser Stream</span>
+              <span aria-hidden="true" class="text-outline">•</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm">1080p HD</span>
+            </div>
+          </div>
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-lowest/80 border border-outline-variant/25 text-on-surface-variant self-start md:self-center shrink-0">
+            <span class="material-symbols-outlined text-body-md text-success" aria-hidden="true">lock</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Encrypted HTTPS</span>
+          </span>
+        </article>
+
+      </main>
+
+      <!-- Minimal Web Footer -->
+      <footer class="flex items-center justify-center py-gutter-xs">
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-outline">Powered by MovieLink</p>
+      </footer>
+
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      let playing = true;
+      let muted = false;
+      const centerPlayBtn = document.getElementById('center-play-btn');
+      const barPlayBtn = document.getElementById('bar-play-btn');
+      const centerIcon = document.getElementById('center-play-icon');
+      const barIcon = document.getElementById('bar-play-icon');
+      const volumeBtn = document.getElementById('volume-btn');
+      const volumeIcon = document.getElementById('volume-icon');
+
+      function togglePlay() {
+        playing = !playing;
+        const iconName = playing ? 'pause' : 'play_arrow';
+        centerIcon.textContent = iconName;
+        barIcon.textContent = iconName;
+      }
+
+      if (centerPlayBtn) centerPlayBtn.addEventListener('click', togglePlay);
+      if (barPlayBtn) barPlayBtn.addEventListener('click', togglePlay);
+      if (volumeBtn) {
+        volumeBtn.addEventListener('click', function () {
+          muted = !muted;
+          volumeIcon.textContent = muted ? 'volume_off' : 'volume_up';
+        });
+      }
+    })();
+  </script>
+
+
+
+</body></html>

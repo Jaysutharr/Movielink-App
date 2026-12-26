@@ -1,0 +1,257 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MovieLink — Active Server</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="9eb7106b1e43b775===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#D2BBFF',
+        'on-primary': '#3F008E',
+        'primary-container': '#7C3AED',
+        'on-primary-container': '#EDE0FF',
+        'secondary': '#D2BBFF',
+        'on-secondary': '#3B1E6F',
+        'secondary-container': '#523787',
+        'on-secondary-container': '#C3A6FF',
+        'tertiary': '#FFB784',
+        'on-tertiary': '#4F2500',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+        'success': '#4ADE80',
+        'on-success': '#052E16',
+        'success-container': '#14532D',
+        'on-success-container': '#BBF7D0',
+        'background': '#100D16',
+        'on-background': '#E8DFEE',
+        'surface': '#15121B',
+        'surface-dim': '#15121B',
+        'surface-bright': '#3C3742',
+        'surface-container-lowest': '#100D16',
+        'surface-container-low': '#1D1A24',
+        'surface-container': '#221E28',
+        'surface-container-high': '#2C2833',
+        'surface-container-highest': '#37333E',
+        'on-surface': '#E8DFEE',
+        'surface-variant': '#4A4455',
+        'on-surface-variant': '#CCC3D8',
+        'outline': '#958DA1',
+        'outline-variant': '#4A4455',
+        'inverse-surface': '#E8DFEE',
+        'inverse-on-surface': '#332F39',
+        'inverse-primary': '#732EE4',
+        'shadow': '#000000',
+        'scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '20px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@400;500;600&amp;family=Red+Hat+Text:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
+
+  <div class="min-h-screen w-full max-w-md mx-auto flex flex-col px-page-margin pt-gutter-lg pb-gutter-md bg-gradient-to-b from-surface via-background to-surface-container-lowest">
+
+    <!-- Top Brand Header -->
+    <header class="flex items-center justify-between gap-gutter-sm pb-gutter-md">
+      <div class="flex items-center gap-gutter-sm">
+        <div class="w-10 h-10 rounded-md bg-gradient-to-br from-primary-container to-secondary-container border border-primary/25 flex items-center justify-center shadow-lg shadow-shadow/40 shrink-0">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="text-on-primary-container">
+            <path d="M5 5.5C5 4.67157 5.67157 4 6.5 4H17.5C18.3284 4 19 4.67157 19 5.5V18.5C19 19.3284 18.3284 20 17.5 20H6.5C5.67157 20 5 19.3284 5 18.5V5.5Z" stroke="currentColor" stroke-width="1.75"></path>
+            <path d="M10 9.25L15.25 12L10 14.75V9.25Z" fill="currentColor"></path>
+          </svg>
+        </div>
+        <div class="flex flex-col">
+          <h1 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface tracking-tight">MovieLink</h1>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Remote Stream Host</p>
+        </div>
+      </div>
+
+      <!-- COMPONENT: badge-status-live -->
+      <span data-component-id="badge-status-live" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-success-container/55 border border-success/35 text-on-success-container shrink-0">
+        <span class="w-2 h-2 rounded-full bg-success animate-pulse" aria-hidden="true"></span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Your Server Is Live</span>
+      </span>
+    </header>
+
+    <!-- Main Active Server Content -->
+    <main class="flex-1 flex flex-col gap-gutter-md py-gutter-sm">
+
+      <!-- Compact Server Uptime & Connection Status Area -->
+      <section aria-label="Server status" class="grid grid-cols-2 gap-gutter-sm">
+        <div class="rounded-md bg-surface-container/70 backdrop-blur-md border border-outline-variant/25 px-gutter-md py-2.5 flex items-center gap-2.5">
+          <span class="material-symbols-outlined text-title-md text-success shrink-0" aria-hidden="true">schedule</span>
+          <div class="flex flex-col min-w-0">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Uptime</span>
+            <span id="server-uptime" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface tabular-nums">00:14:38</span>
+          </div>
+        </div>
+        <div class="rounded-md bg-surface-container/70 backdrop-blur-md border border-outline-variant/25 px-gutter-md py-2.5 flex items-center gap-2.5">
+          <span class="material-symbols-outlined text-title-md text-success shrink-0" aria-hidden="true">verified_user</span>
+          <div class="flex flex-col min-w-0">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Connection</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-success-container truncate">HTTPS Active</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Prominent Public Streaming URL Card (Primary Focal Point) -->
+      <!-- COMPONENT: card-action -->
+      <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="w-full rounded-xl bg-surface-container/85 backdrop-blur-md border border-primary/40 p-gutter-lg shadow-2xl shadow-shadow/55 flex flex-col gap-gutter-md">
+        <header class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-title-lg text-primary" aria-hidden="true">link</span>
+            <h2 data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Public Streaming URL</h2>
+          </div>
+          <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-success-container/40 border border-success/30 text-on-success-container shrink-0">
+            <span class="material-symbols-outlined text-body-sm text-success" aria-hidden="true">lock</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">HTTPS</span>
+          </span>
+        </header>
+
+        <div class="rounded-lg bg-surface-container-lowest border border-primary/30 px-gutter-md py-gutter-lg text-center">
+          <p id="public-url-text" data-design-text-token="mono-md" class="font-mono text-mono-md text-primary break-all select-all">https://movielink.app/s/8f4k92</p>
+        </div>
+
+        <footer class="grid grid-cols-2 gap-gutter-sm">
+          <button id="copy-link-btn" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-3.5 rounded-md bg-surface-container-high/90 text-on-surface border border-outline-variant/35 transition-colors duration-state-change ease-state-change hover:bg-surface-bright/70 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span id="copy-icon" class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">content_copy</span>
+            <span id="copy-label" data-design-text-token="label-lg" class="font-label text-label-lg">Copy Link</span>
+          </button>
+
+          <button id="share-link-btn" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-3.5 rounded-md bg-gradient-to-b from-primary-container to-secondary-container text-on-primary-container border border-primary/25 transition-transform duration-state-change ease-state-change hover:brightness-110 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">share</span>
+            <span id="share-label" data-design-text-token="label-lg" class="font-label text-label-lg">Share Link</span>
+          </button>
+        </footer>
+      </article>
+
+      <!-- Selected Movie Info Strip -->
+      <!-- COMPONENT: card-elevated -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full rounded-xl bg-surface-container/75 backdrop-blur-md border border-outline-variant/30 p-gutter-md flex items-center gap-gutter-md">
+        <div class="w-20 aspect-video rounded-sm overflow-hidden border border-outline-variant/25 bg-surface-container-lowest shrink-0">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBD1oGbqDF0hSMjsS3KCfIIIlb_6sYv5zKlzFp8zTzfabCc47da3zKqw9ji06QU1Vxj-qb5vgGK727A-Jj35yI1hgrv6pdYrJMFVE8wtYPgjXE8CCqT6PpVHvQVHQHOARId-F8iTwR9LeExJX61delEgd4G6gc_SqHP9b7-0Ny4FwHpC5P_QplmtHGu-S3SmekqlePLxPqutPBzJ8t7CQ3sB2XKmS0r-r9q0G3pZ41Z253Zpg" alt="Streaming movie thumbnail" class="w-full h-full object-cover" data-stitch-original-src="1fdc185fcd978981===../../images/movie_still.jpg">
+        </div>
+        <div class="flex flex-col gap-gutter-xs min-w-0">
+          <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface truncate">Dune_Part_Two_2024_1080p.mp4</p>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">2.84 GB • MP4 • H.264</p>
+        </div>
+      </article>
+
+      <!-- Helper Text -->
+      <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-center text-pretty px-gutter-sm">
+        Anyone with this link can watch your movie in a browser.
+      </p>
+
+    </main>
+
+    <!-- Fixed Bottom Stop Server CTA -->
+    <footer class="sticky bottom-0 z-10 pt-gutter-md pb-gutter-sm bg-gradient-to-t from-surface-container-lowest via-surface-container-lowest/95 to-transparent">
+      <!-- COMPONENT: button-destructive -->
+      <button id="stop-server-btn" data-component-id="button-destructive" data-component-type="button" data-component-variant="destructive" type="button" class="w-full inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-lg bg-error-container/90 text-on-error-container border border-error/25 shadow-lg shadow-shadow/40 transition-transform duration-state-change ease-state-change hover:bg-error-container active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-error">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">stop_circle</span>
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">Stop Server</span>
+      </button>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const copyBtn = document.getElementById('copy-link-btn');
+      const copyLabel = document.getElementById('copy-label');
+      const copyIcon = document.getElementById('copy-icon');
+      const shareBtn = document.getElementById('share-link-btn');
+      const shareLabel = document.getElementById('share-label');
+
+      if (copyBtn) {
+        copyBtn.addEventListener('click', function () {
+          copyLabel.textContent = 'Copied';
+          copyIcon.textContent = 'check';
+          setTimeout(function () {
+            copyLabel.textContent = 'Copy Link';
+            copyIcon.textContent = 'content_copy';
+          }, 1800);
+        });
+      }
+
+      if (shareBtn) {
+        shareBtn.addEventListener('click', function () {
+          shareLabel.textContent = 'Ready to Share';
+          setTimeout(function () {
+            shareLabel.textContent = 'Share Link';
+          }, 1800);
+        });
+      }
+    })();
+  </script>
+
+
+
+</body></html>

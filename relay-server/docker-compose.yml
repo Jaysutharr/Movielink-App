@@ -1,0 +1,59 @@
+services:
+  movielink-relay:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: movielink-relay:latest
+    container_name: movielink-relay
+    restart: unless-stopped
+    init: true
+    env_file:
+      - .env
+    environment:
+      NODE_ENV: production
+      PORT: ${PORT:-8080}
+    # Bind to loopback only so external traffic must pass through the HTTPS/WSS reverse proxy
+    ports:
+      - "127.0.0.1:8080:8080"
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:' + (process.env.PORT || 8080) + '/health').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))",
+        ]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    stop_grace_period: 10s
+
+  # Optional built-in Caddy TLS terminator. Start with:
+  #   PUBLIC_DOMAIN=relay.yourdomain.com docker compose --profile caddy up -d
+  caddy:
+    image: caddy:2-alpine
+    container_name: movielink-caddy
+    profiles: ["caddy"]
+    restart: unless-stopped
+    depends_on:
+      movielink-relay:
+        condition: service_healthy
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      PUBLIC_DOMAIN: ${PUBLIC_DOMAIN:-relay.yourdomain.com}
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+volumes:
+  caddy_data:
+  caddy_config:
